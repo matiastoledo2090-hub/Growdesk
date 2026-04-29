@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrowDesk — Virtual Assistant & Business Strategist</title>
+<meta name="description" content="Virtual assistant and business strategist. Landing pages, strategy and AI tools for entrepreneurs. USD & EUR accepted.">
+<meta name="keywords" content="virtual assistant, landing page, business strategy, freelancer, remote work">
+<meta name="author" content="GrowDesk">
+<meta property="og:title" content="GrowDesk — Virtual Assistant & Strategy">
+<meta property="og:description" content="I help entrepreneurs grow faster with strategy, landing pages and AI tools.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --border: #1e1e2e;
+    --accent: #00e5a0;
+    --accent2: #7c6fff;
+    --text: #eeeef0;
+    --muted: #7a7a8c;
+    --card: #16161f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* LANG TOGGLE */
+  .lang-toggle {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 100;
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .lang-toggle button {
+    background: var(--surface);
+    color: var(--muted);
+    border: none;
+    padding: 0.45rem 1rem;
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+  .lang-toggle button.active {
+    background: var(--accent);
+    color: #000;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 2rem 4rem;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: fixed;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0,229,160,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: fixed;
+    bottom: -200px;
+    left: -100px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(124,111,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .tag {
+    display: inline-block;
+    background: rgba(0,229,160,0.1);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.85rem;
+    border-radius: 100px;
+    border: 1px solid rgba(0,229,160,0.2);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.1s forwards;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+
+  h1 span {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-desc {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.3s forwards;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.4s forwards;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: #00ffb3; transform: translateY(-2px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* SECTION */
+  section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: var(--card);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+  .service-card:hover { background: #1a1a25; }
+
+  .service-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .service-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    color: var(--text);
+  }
+
+  .service-card p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .service-price {
+    margin-top: 1rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  /* PORTFOLIO CASES */
+  .cases-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .case-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    align-items: start;
+    transition: border-color 0.2s;
+  }
+  .case-card:hover { border-color: rgba(0,229,160,0.3); }
+
+  .case-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+    margin-bottom: 0.75rem;
+  }
+  .case-tag.strategy { background: rgba(124,111,255,0.12); color: var(--accent2); }
+  .case-tag.landing { background: rgba(0,229,160,0.1); color: var(--accent); }
+  .case-tag.assistant { background: rgba(255,180,0,0.1); color: #ffb400; }
+
+  .case-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .case-card p {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .case-result {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .case-result .metric {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+  }
+
+  .case-result .metric-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  @media (max-width: 640px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .case-card { grid-template-columns: 1fr; }
+    .case-result { text-align: left; }
+  }
+
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+  }
+
+  .skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .skill-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.8rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+
+  .stats-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .stat h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  /* CONTACT */
+  .contact-box {
+    background: linear-gradient(135deg, rgba(0,229,160,0.06), rgba(124,111,255,0.06));
+    border: 1px solid rgba(0,229,160,0.15);
+    border-radius: 20px;
+    padding: 3.5rem;
+    text-align: center;
+  }
+
+  .contact-box h2 { margin-bottom: 1rem; }
+  .contact-box p { color: var(--muted); margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+  /* DIVIDER */
+  .divider {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    border: none;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* LANG SWITCHING */
+  [data-lang="es"] { display: none; }
+  body.lang-es [data-lang="en"] { display: none; }
+  body.lang-es [data-lang="es"] { display: block; }
+  body.lang-es .inline-en { display: none; }
+  body.lang-es .inline-es { display: inline; }
+  .inline-es { display: none; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 99;
+    padding: 1.2rem 2rem;
+    display: flex;
+    align-items: center;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .available-dot {
+    margin-left: auto;
+    margin-right: 6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Grow<span>Desk</span></div>
+  <div class="available-dot">
+    <div class="dot"></div>
+    <span class="inline-en">Available for work</span>
+    <span class="inline-es">Disponible</span>
+  </div>
+  <div class="lang-toggle">
+    <button class="active" onclick="setLang('en')">EN</button>
+    <button onclick="setLang('es')">ES</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="tag">
+    <span class="inline-en">Virtual Assistant & Business Strategist</span>
+    <span class="inline-es">Asistente Virtual & Estratega de Negocios</span>
+  </div>
+
+  <h1 data-lang="en">I help your<br>business <span>grow faster</span></h1>
+  <h1 data-lang="es">Ayudo a que tu<br>negocio <span>crezca más rápido</span></h1>
+
+  <p class="hero-desc" data-lang="en">I combine AI tools, business strategy, and web design to help entrepreneurs save time, reduce costs, and make better decisions — all in one place.</p>
+  <p class="hero-desc" data-lang="es">Combino herramientas de IA, estrategia de negocios y diseño web para ayudar a emprendedores a ahorrar tiempo, reducir costos y tomar mejores decisiones, todo en un solo lugar.</p>
+
+  <div class="cta-row">
+    <a href="#contact" class="btn-primary">
+      <span class="inline-en">Work with me</span>
+      <span class="inline-es">Trabajemos juntos</span>
+    </a>
+    <a href="#services" class="btn-secondary">
+      <span class="inline-en">See services</span>
+      <span class="inline-es">Ver servicios</span>
+    </a>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">Services / Servicios</div>
+  <h2 data-lang="en">What I can do<br>for your business</h2>
+  <h2 data-lang="es">Lo que puedo hacer<br>por tu negocio</h2>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🤖</div>
+      <h3 data-lang="en">Virtual Assistant</h3>
+      <h3 data-lang="es">Asistente Virtual</h3>
+      <p data-lang="en">Task management, inbox organization, scheduling, research, and daily operations — handled efficiently so you can focus on what matters.</p>
+      <p data-lang="es">Gestión de tareas, organización de bandeja de entrada, agenda, investigación y operaciones diarias, para que vos te enfoques en lo importante.</p>
+      <div class="service-price">From $20 USD/hr</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🎯</div>
+      <h3 data-lang="en">Business Strategy</h3>
+      <h3 data-lang="es">Estrategia de Negocios</h3>
+      <p data-lang="en">Ideas, action plans, and growth roadmaps tailored to your business. I help you see the full picture and prioritize what moves the needle.</p>
+      <p data-lang="es">Ideas, planes de acción y hoja de ruta de crecimiento adaptada a tu negocio. Te ayudo a ver el panorama completo y priorizar lo que realmente mueve el negocio.</p>
+      <div class="service-price">From $100 USD/project</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🌐</div>
+      <h3 data-lang="en">Landing Pages</h3>
+      <h3 data-lang="es">Landing Pages</h3>
+      <p data-lang="en">I design and coordinate the full development of your landing page — structure, copy, and delivery. You get a professional result without the headache.</p>
+      <p data-lang="es">Diseño y coordino el desarrollo completo de tu landing page: estructura, textos y entrega. Obtenés un resultado profesional sin dolores de cabeza.</p>
+      <div class="service-price">From $150 USD</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🔗</div>
+      <h3 data-lang="en">Professional Link Page</h3>
+      <h3 data-lang="es">Página de Links Personalizada</h3>
+      <p data-lang="en">Your own branded link-in-bio page — no Linktree watermark, your colors, your domain, your brand.</p>
+      <p data-lang="es">Tu propia página de links con tu marca, sin el logo de Linktree, con tus colores, tu dominio, tu identidad.</p>
+      <div class="service-price">From $50 USD</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">💡</div>
+      <h3 data-lang="en">AI-Powered Ideas</h3>
+      <h3 data-lang="es">Ideas con IA</h3>
+      <p data-lang="en">Using the latest AI tools, I help you brainstorm, validate, and develop ideas for products, content, and marketing campaigns.</p>
+      <p data-lang="es">Usando las últimas herramientas de IA, te ayudo a generar, validar y desarrollar ideas para productos, contenido y campañas de marketing.</p>
+      <div class="service-price">Included in strategy packages</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🤝</div>
+      <h3 data-lang="en">Professional Network & Savings</h3>
+      <h3 data-lang="es">Red de Profesionales & Ahorro</h3>
+      <p data-lang="en">I connect you with the right developers, designers, and freelancers for your project — saving you time finding, vetting, and overpaying.</p>
+      <p data-lang="es">Te conecto con los desarrolladores, diseñadores y freelancers correctos para tu proyecto, ahorrándote tiempo y dinero en el proceso.</p>
+      <div class="service-price">Included in full packages</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PORTFOLIO CASES -->
+<section id="work">
+  <div class="section-label">Portfolio / Trabajos</div>
+  <h2 data-lang="en">Selected<br>projects</h2>
+  <h2 data-lang="es">Proyectos<br>destacados</h2>
+
+  <div class="cases-grid">
+
+    <div class="case-card">
+      <div>
+        <div class="case-tag strategy">Strategy</div>
+        <h3 data-lang="en">Growth plan for a local clothing brand</h3>
+        <h3 data-lang="es">Plan de crecimiento para marca de ropa local</h3>
+        <p data-lang="en">Full strategy audit, content calendar, and digital presence roadmap for a small fashion brand looking to grow online sales.</p>
+        <p data-lang="es">Auditoría de estrategia completa, calendario de contenidos y hoja de ruta digital para una pequeña marca de moda que quería crecer en ventas online.</p>
+      </div>
+      <div class="case-result">
+        <span class="metric">3×</span>
+        <span class="metric-label" data-lang="en">online reach</span>
+        <span class="metric-label" data-lang="es">alcance online</span>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div>
+        <div class="case-tag landing">Landing Page</div>
+        <h3 data-lang="en">Landing page for a fitness coach</h3>
+        <h3 data-lang="es">Landing page para coach de fitness</h3>
+        <p data-lang="en">Designed the full structure and copy. Coordinated development and delivery. Client received a conversion-focused page ready to launch.</p>
+        <p data-lang="es">Diseñé la estructura y los textos completos. Coordiné el desarrollo y la entrega. El cliente recibió una página lista para lanzar, enfocada en conversión.</p>
+      </div>
+      <div class="case-result">
+        <span class="metric">$180</span>
+        <span class="metric-label" data-lang="en">delivered</span>
+        <span class="metric-label" data-lang="es">entregado</span>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div>
+        <div class="case-tag assistant">Virtual Assistant</div>
+        <h3 data-lang="en">Monthly support for an e-commerce entrepreneur</h3>
+        <h3 data-lang="es">Soporte mensual para emprendedor de e-commerce</h3>
+        <p data-lang="en">Handled inbox, supplier research, content scheduling, and weekly progress reports. Fully remote, async workflow.</p>
+        <p data-lang="es">Gestioné la bandeja de entrada, investigación de proveedores, programación de contenido e informes semanales. Trabajo totalmente remoto y asincrónico.</p>
+      </div>
+      <div class="case-result">
+        <span class="metric">10h</span>
+        <span class="metric-label" data-lang="en">saved/week</span>
+        <span class="metric-label" data-lang="es">ahorradas/semana</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About / Sobre mí</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2 data-lang="en">Organized,<br>strategic, reliable.</h2>
+      <h2 data-lang="es">Organizado,<br>estratégico, confiable.</h2>
+      <p data-lang="en">I'm a virtual assistant and business strategist working fully remote. I work with entrepreneurs and small business owners who need a reliable partner to take tasks off their plate and help them grow.</p>
+      <p data-lang="es">Soy asistente virtual y estratega de negocios, trabajo 100% remoto. Trabajo con emprendedores y dueños de pequeños negocios que necesitan un socio confiable para delegar tareas y crecer.</p>
+      <p data-lang="en">I use AI tools daily to work faster and smarter — which means better results for my clients in less time.</p>
+      <p data-lang="es">Uso herramientas de IA todos los días para trabajar más rápido e inteligente, lo que se traduce en mejores resultados para mis clientes en menos tiempo.</p>
+      <div class="skills-list">
+        <span class="skill-pill">ChatGPT / Claude</span>
+        <span class="skill-pill">Notion</span>
+        <span class="skill-pill">Canva</span>
+        <span class="skill-pill">Google Workspace</span>
+        <span class="skill-pill">Trello</span>
+        <span class="skill-pill">HTML / CSS</span>
+        <span class="skill-pill">Fiverr / Upwork</span>
+      </div>
+    </div>
+    <div class="stats-box">
+      <div class="stat">
+        <h3>100%</h3>
+        <p data-lang="en">Async-friendly</p>
+        <p data-lang="es">Trabajo asincrónico</p>
+      </div>
+      <div class="stat">
+        <h3>1 day</h3>
+        <p data-lang="en">1 business day</p>
+        <p data-lang="es">1 día hábil</p>
+      </div>
+      <div class="stat">
+        <h3>$ / €</h3>
+        <p data-lang="en">USD & EUR accepted</p>
+        <p data-lang="es">USD y EUR aceptados</p>
+      </div>
+      <div class="stat">
+        <h3>🌎</h3>
+        <p data-lang="en">Remote worldwide</p>
+        <p data-lang="es">Remoto global</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-box">
+    <div class="section-label">Contact / Contacto</div>
+    <h2 data-lang="en">Ready to work<br>together?</h2>
+    <h2 data-lang="es">¿Listo para trabajar<br>juntos?</h2>
+    <p data-lang="en">Send me a message and I'll get back to you within 24 hours. No calls needed — we can handle everything by chat.</p>
+    <p data-lang="es">Mandame un mensaje y te respondo en menos de 24 horas. Sin llamadas necesarias, podemos manejar todo por chat.</p>
+    <div class="cta-row" style="justify-content:center">
+
+    
+      <a href="mailto:Matiastoledo2090@gmail.com" class="btn-primary">
+        📧 Email
+      </a>
+
+    
+      <a href="https://wa.me/5491157031522" class="btn-secondary">
+        💬 WhatsApp
+      </a>
+
+      
+      <a href="https://t.me/Matias_va" class="btn-secondary">
+        ✈️ Telegram
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  function setLang(lang) {
+    document.body.classList.toggle('lang-es', lang === 'es');
+    document.querySelectorAll('.lang-toggle button').forEach((btn, i) => {
+      btn.classList.toggle('active', (i === 0 && lang === 'en') || (i === 1 && lang === 'es'));
+    });
+  }
+</script>
+
+</body>
+</html>
